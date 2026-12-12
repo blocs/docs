@@ -8,12 +8,12 @@ use Illuminate\Container\Container;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Events\Dispatcher;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\CallableDispatcher;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Facade;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
+use Symfony\Component\HttpFoundation\Response;
 
 class DocsMiddlewareTest extends TestCase
 {
@@ -295,6 +295,7 @@ class DocsMiddlewareTest extends TestCase
     public function test_handle_generates_document_without_affecting_response(): void
     {
         // アプリのパスに空白と日本語を含める
+        // Illuminate\Http\Response はヘッダーを直接代入するため、Symfony 8.2 で非推奨になる
         $basePath = sys_get_temp_dir().'/blocs docs アプリ-'.bin2hex(random_bytes(4));
         mkdir($basePath.'/docs', 0755, true);
         copy(dirname(__DIR__, 2).'/docs/format.xlsx', $basePath.'/docs/format.xlsx');
